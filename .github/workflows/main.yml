@@ -1,0 +1,21 @@
+
+name: RDP6
+
+on:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    name: Windows Environment
+    runs-on: windows-latest
+    timeout-minutes: 360
+
+    steps:
+      - name: Check Windows
+        shell: pwsh
+        run: |
+          Write-Host "RDP6 Started!"
+          Write-Host "Windows Information:"
+          Get-ComputerInfo | Select-Object WindowsProductName, WindowsVersion
+          Write-Host "Environment is ready!"
+          
